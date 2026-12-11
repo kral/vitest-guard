@@ -1,0 +1,20 @@
+# janus-guard pilot (warn-only): flags pull requests that remove or weaken tests, skip tests, or add
+# lint/type suppressions without a reason. Explain with a `Test-Removed: <reason>` or
+# `Test-Disabled: <reason>` line in the PR description or a commit message, or fix the change.
+# Warn-only: findings show as annotations, the job never fails. Read-only token, no secrets.
+name: janus-guard
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  check:
+    name: janus-guard (warn-only)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: kral/janus-guard@0712abed7b4a8c247f09d6dd4c44699d2e96dad7 # v0.1.0
+        with: { warn-only: 'true' }
