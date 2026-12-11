@@ -16,5 +16,5 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0, persist-credentials: false }
-      - uses: kral/janus-guard@96c5ed43ebf9458c6fcbd322c5d67a48f3838194 # v0.1.0
+      - uses: kral/janus-guard@0712abed7b4a8c247f09d6dd4c44699d2e96dad7 # v0.1.0
         with: { warn-only: 'true' }
