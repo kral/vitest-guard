@@ -48,8 +48,8 @@
     "vitest": ">=4.1 <6"
   },
   "devDependencies": {
-    "jsdom": "^31.0.1",
-    "vitest": "^5.1.1"
+    "jsdom": "^31.3.0",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "node scripts/bundle-setup.mjs",
